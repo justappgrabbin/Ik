@@ -5,8 +5,8 @@ import kotlin.math.roundToInt
 
 data class FrameBooleanComparison(
     val targetFrame: ZodiacFrame,
-    val personalitySunDelta: AstrologyTranslationEngine.BooleanDelta,
-    val designSunDelta: AstrologyTranslationEngine.BooleanDelta,
+    val personalitySunDelta: BooleanDelta,
+    val designSunDelta: BooleanDelta,
     val sharedGateCount: Int,
     val sharedChannelCount: Int,
 )
