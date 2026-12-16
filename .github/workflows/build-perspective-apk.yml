@@ -6,6 +6,10 @@ on:
     branches: [main]
     paths:
       - .github/workflows/build-perspective-apk.yml
+      - 'app/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - gradle.properties
 
 permissions:
   contents: read
