@@ -384,8 +384,8 @@ object GenerativeAddressEngine {
             steps = steps,
             terms = terms,
             rotatedFields = rotated,
-            tzolkTone = tzolkTone,
-            tzolkSign = tzolkSign,
+            tzolkinTone = tzolkTone,
+            tzolkinSign = tzolkSign,
             layers = layers,
             unresolvedNote = if (dimension == MacroDimension.SPACE) {
                 "Space shape preserved as unresolved per canonical specification (no invented geometry)."
@@ -426,7 +426,7 @@ object GenerativeAddressEngine {
     }
 
     private fun vectorFromGate(gate: Int, line: Int, dim: MacroDimension): List<Double> {
-        val info = AstrologyTranslationEngine.inspectHexagram(gate)
+        val info = AstrologyTranslationEngine.booleanInfoForGate(gate)
         val yangRatio = info.yangCount / 6.0
         val lineRatio = line / 6.0
         val m = (if (dim == MacroDimension.MOVEMENT) 0.55 else 0.25) + yangRatio * 0.35

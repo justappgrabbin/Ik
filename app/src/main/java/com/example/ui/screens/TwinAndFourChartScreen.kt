@@ -48,7 +48,7 @@ import com.example.engine.AstrologyTranslationEngine
 import com.example.engine.InspectorTarget
 import com.example.engine.ZodiacFrame
 import com.example.ontology.MacroDimension
-import com.example.ui.components.BodyGraphCanvas
+import com.example.ui.components.RaveBodyGraphSection
 import com.example.ui.viewmodel.PerspectiveUiState
 import com.example.ui.viewmodel.SynthesisUiState
 
@@ -244,12 +244,13 @@ fun TwinAndFourChartScreen(
                         }
                     }
 
+                    OutlinedButton(onClick = onToggleSubstructure) {
+                        Text(if (uiState.showSubstructure) "Hide substructure" else "Show substructure")
+                    }
                     // Interactive BodyGraph Canvas
-                    BodyGraphCanvas(
+                    RaveBodyGraphSection(
                         chart = activeChart,
                         selectedInspector = uiState.inspectorTarget,
-                        showSubstructure = uiState.showSubstructure,
-                        onToggleSubstructure = onToggleSubstructure,
                         onSelectInspector = onSelectInspector,
                     )
 
@@ -267,7 +268,7 @@ fun TwinAndFourChartScreen(
                             ) {
                                 when (target) {
                                     is InspectorTarget.Gate -> {
-                                        val hex = AstrologyTranslationEngine.inspectHexagram(target.gate.gate)
+                                        val hex = AstrologyTranslationEngine.booleanInfoForGate(target.gate.gate)
                                         Text(
                                             text = "Gate ${target.gate.gate} · ${target.gate.name} (${target.gate.center.displayName})",
                                             style = MaterialTheme.typography.titleMedium,
@@ -285,9 +286,9 @@ fun TwinAndFourChartScreen(
                                         )
                                     }
                                     is InspectorTarget.Center -> {
-                                        val isDef = target.center in activeChart.definedCenters
+                                        val isDef = target.centerId in activeChart.definedCenters
                                         Text(
-                                            text = "${target.center.displayName} (${if (isDef) "Defined" else "Open / Undefined"})",
+                                            text = "${target.centerId.displayName} (${if (isDef) "Defined" else "Open / Undefined"})",
                                             style = MaterialTheme.typography.titleMedium,
                                             color = MaterialTheme.colorScheme.secondary,
                                         )
@@ -310,9 +311,9 @@ fun TwinAndFourChartScreen(
                                         )
                                     }
                                     is InspectorTarget.Activation -> {
-                                        val hex = AstrologyTranslationEngine.inspectHexagram(target.activation.gate)
+                                        val hex = AstrologyTranslationEngine.booleanInfoForGate(target.activation.gate)
                                         Text(
-                                            text = "${target.layerLabel}: ${target.activation.body.symbol} ${target.activation.body.displayName} -> ${target.activation.fullSubstructure}",
+                                            text = "${target.layerLabel}: ${target.activation.body.symbol} ${target.activation.body.displayName} -> ${if (uiState.showSubstructure) target.activation.fullSubstructure else "Gate ${target.activation.gate}"}",
                                             style = MaterialTheme.typography.titleMedium,
                                             color = MaterialTheme.colorScheme.secondary,
                                         )
@@ -355,7 +356,7 @@ fun TwinAndFourChartScreen(
                                         color = MaterialTheme.colorScheme.primary,
                                     )
                                     Text(
-                                        text = "P-Sun: G${cmp.personalitySunDelta.baseGate} -> G${cmp.personalitySunDelta.targetGate} | XOR ${cmp.personalitySunDelta.xorBits} (Hamming ${cmp.personalitySunDelta.hammingDistance})",
+                                        text = "P-Sun: G${cmp.personalitySunDelta.baseGate} -> G${cmp.personalitySunDelta.targetGate} | XOR ${cmp.personalitySunDelta.xorMask} (Hamming ${cmp.personalitySunDelta.hammingDistance})",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
