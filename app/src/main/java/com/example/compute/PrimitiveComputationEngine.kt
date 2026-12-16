@@ -118,10 +118,10 @@ object PrimitiveComputationEngine {
                 val gates = Regex("\\d+").findAll(trimmed).map { it.value.toInt().coerceIn(1, 64) }.toList()
                 val g1 = gates.getOrNull(0) ?: 13
                 val g2 = gates.getOrNull(1) ?: 49
-                val b1 = AstrologyTranslationEngine.inspectHexagram(g1)
-                val b2 = AstrologyTranslationEngine.inspectHexagram(g2)
+                val b1 = AstrologyTranslationEngine.booleanInfoForGate(g1)
+                val b2 = AstrologyTranslationEngine.booleanInfoForGate(g2)
                 val delta = AstrologyTranslationEngine.compareGatesBoolean(g1, g2, com.example.engine.ZodiacFrame.DRACONIC_MEAN)
-                "G$g1(${b1.binaryBottomToTop}) XOR G$g2(${b2.binaryBottomToTop}) = ${delta.xorBits} (Hamming=${delta.hammingDistance}, flipped=${delta.flippedLines})"
+                "G$g1(${b1.binaryBottomToTop}) XOR G$g2(${b2.binaryBottomToTop}) = ${delta.xorMask} (Hamming=${delta.hammingDistance}, flipped=${delta.flippedLines})"
             }
             "WalshHadamard8x8" -> {
                 val dominant = dominantWalshPattern(trimmed)
