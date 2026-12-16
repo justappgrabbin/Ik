@@ -1,0 +1,6 @@
+{
+  "name": "Perspective",
+  "description": "Proportion of Perspective: unified four-chart Human Design, Generative Address System, Semantic Spacetime, Bantu morphology, primitive computation, adaptive digital twin, and 5D swarm intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
